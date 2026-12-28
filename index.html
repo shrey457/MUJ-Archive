@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>MUJ Archive</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('muj-archive-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" crossorigin="anonymous">
+  <style>
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --fg: #171717;
+      --bg: #ffffff;
+      --muted: #5c5c5c;
+      --border: #dcdcdc;
+      --surface-hover: rgba(0, 0, 0, 0.06);
+      --pico-background-color: var(--bg);
+      --pico-color: var(--fg);
+      --pico-h1-color: #111111;
+      --pico-h2-color: var(--fg);
+      --pico-h3-color: var(--fg);
+      --pico-h4-color: #262626;
+      --pico-h5-color: #262626;
+      --pico-muted-color: var(--muted);
+      --pico-muted-border-color: var(--border);
+      --pico-form-element-background-color: #fafafa;
+      --pico-form-element-active-background-color: #ffffff;
+      --pico-form-element-border-color: #c8c8c8;
+      --pico-form-element-color: var(--fg);
+      --pico-form-element-focus-color: rgba(0, 0, 0, 0.2);
+      --pico-primary: var(--fg);
+      --pico-primary-hover: #525252;
+      --pico-primary-underline: rgba(23, 23, 23, 0.35);
+      --pico-primary-focus: rgba(23, 23, 23, 0.2);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --fg: #e5e5e5;
+        --bg: #111111;
+        --muted: #9a9a9a;
+        --border: #2c2c2c;
+        --surface-hover: rgba(255, 255, 255, 0.08);
+        --pico-background-color: var(--bg);
+        --pico-color: var(--fg);
+        --pico-h1-color: #f2f2f2;
+        --pico-h2-color: #ededed;
+        --pico-h3-color: var(--fg);
+        --pico-h4-color: #dcdcdc;
+        --pico-h5-color: #dcdcdc;
+        --pico-muted-color: var(--muted);
+        --pico-muted-border-color: var(--border);
+        --pico-form-element-background-color: #181818;
+        --pico-form-element-active-background-color: #1f1f1f;
+        --pico-form-element-border-color: #343434;
+        --pico-form-element-color: var(--fg);
+        --pico-form-element-focus-color: rgba(255, 255, 255, 0.2);
+        --pico-primary: var(--fg);
+        --pico-primary-hover: #ffffff;
+        --pico-primary-underline: rgba(229, 229, 229, 0.35);
+        --pico-primary-focus: rgba(229, 229, 229, 0.2);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --fg: #e5e5e5;
+      --bg: #111111;
+      --muted: #9a9a9a;
+      --border: #2c2c2c;
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --pico-background-color: var(--bg);
+      --pico-color: var(--fg);
+      --pico-h1-color: #f2f2f2;
+      --pico-h2-color: #ededed;
+      --pico-h3-color: var(--fg);
+      --pico-h4-color: #dcdcdc;
+      --pico-h5-color: #dcdcdc;
+      --pico-muted-color: var(--muted);
+      --pico-muted-border-color: var(--border);
+      --pico-form-element-background-color: #181818;
+      --pico-form-element-active-background-color: #1f1f1f;
+      --pico-form-element-border-color: #343434;
+      --pico-form-element-color: var(--fg);
+      --pico-form-element-focus-color: rgba(255, 255, 255, 0.2);
+      --pico-primary: var(--fg);
+      --pico-primary-hover: #ffffff;
+      --pico-primary-underline: rgba(229, 229, 229, 0.35);
+      --pico-primary-focus: rgba(229, 229, 229, 0.2);
+    }
+
+    body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main {
+      max-width: 960px;
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    main > section {
+      margin-bottom: 0;
+    }
+
+    header {
+      padding: 0 0 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      line-height: 1.2;
+    }
+
+    header p {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      font-size: 0.92em;
+      line-height: 1.45;
+    }
+
+    #theme-toggle {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      margin: 0;
+      line-height: 1;
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: var(--pico-border-radius);
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    #theme-toggle:hover {
+      background: var(--surface-hover);
+      border-color: var(--muted);
+    }
+
+    #theme-toggle:focus-visible {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    #theme-toggle svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      stroke: var(--fg);
+      fill: none;
+    }
+
+    #theme-toggle .icon-sun { display: none; }
+    #theme-toggle .icon-moon { display: block; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) #theme-toggle .icon-sun { display: block; }
+      :root:not([data-theme="light"]) #theme-toggle .icon-moon { display: none; }
+    }
+    :root[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
+    :root[data-theme="dark"] #theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] #theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] #theme-toggle .icon-moon { display: block; }
+
+    .filters {
+      margin-bottom: 2.25rem;
+    }
+
+    .selectors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .selectors label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0;
+      min-width: 0;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+
+    .selectors select {
+      width: 100%;
+      min-width: 0;
+      margin-bottom: 0;
+      text-overflow: ellipsis;
+      color: var(--fg);
+    }
+
+    .selectors label[hidden] {
+      display: none;
+    }
+
+    #subject-heading {
+      font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      margin: 0 0 1.25rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88em;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer p + p {
+      margin-top: 0.35rem;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: 0.5rem 1.2rem;
+      padding: 0.9rem 1.1rem;
+      margin: 0 0 2.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--pico-border-radius);
+      font-size: 0.92em;
+      line-height: 1.5;
+    }
+
+    .toc strong {
+      margin-right: 0.25rem;
+    }
+
+    .category-block {
+      margin: 2.5rem 0;
+      scroll-margin-top: 1.5rem;
+    }
+
+    .category-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .category-header h3 {
+      margin: 0;
+      font-size: clamp(1.08rem, 2.5vw, 1.25rem);
+      line-height: 1.3;
+    }
+
+    .top-link {
+      font-size: 0.85em;
+      white-space: nowrap;
+    }
+
+    .subfolder {
+      margin: 1.25rem 0 1.25rem 0.2rem;
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .subfolder h4,
+    .subfolder h5 {
+      margin: 0 0 0.6rem;
+      font-size: 0.98rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .folder-note {
+      margin: 0 0 0.65rem;
+      font-size: 0.85em;
+      color: var(--muted);
+    }
+
+    .resource-list {
+      padding-left: 1.25rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .resource-list li {
+      margin-bottom: 0.65rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .resource-meta {
+      font-size: 0.85em;
+      color: var(--muted);
+    }
+
+    .archive-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 2.5vw, 1.125rem);
+      padding: 0.4rem 0;
+    }
+
+    .archive-details[open] summary {
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        padding: 1.25rem 1.1rem 3rem;
+      }
+
+      header {
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      #theme-toggle {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+
+      .filters {
+        margin-bottom: 2rem;
+      }
+
+      .selectors {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+
+      .selectors select {
+        font-size: 16px;
+      }
+
+      .toc {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem 1rem;
+        padding: 0.9rem 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .toc strong {
+        grid-column: 1 / -1;
+        margin: 0 0 0.15rem;
+      }
+
+      .toc a {
+        overflow-wrap: anywhere;
+      }
+
+      .category-block {
+        margin: 2rem 0;
+      }
+
+      .subfolder {
+        margin: 1rem 0;
+        padding-left: 0.8rem;
+      }
+
+      .resource-list {
+        padding-left: 1.1rem;
+      }
+
+      .resource-list li {
+        margin-bottom: 0.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-row">
+        <h1>MUJ Archive</h1>
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+      <p id="status">Archive for Manipal University Jaipur</p>
+    </header>
+
+    <section class="filters" aria-label="Filter materials">
+      <div class="selectors">
+        <label id="year-wrap">
+          Year
+          <select id="year-select" disabled></select>
+        </label>
+        <label id="group-wrap">
+          <span id="group-label">Cycle</span>
+          <select id="group-select" disabled></select>
+        </label>
+        <label id="semester-wrap" hidden>
+          Semester
+          <select id="semester-select" disabled></select>
+        </label>
+        <label id="subject-wrap">
+          Subject
+          <select id="subject-select" disabled></select>
+        </label>
+      </div>
+    </section>
+
+    <section aria-label="Resources">
+      <h2 id="subject-heading">Resources</h2>
+      <div id="resources-container"></div>
+    </section>
+
+    <footer>
+      <p>Contribute or contact: <a href="mailto:mujarchive30@gmail.com">mujarchive30@gmail.com</a></p>
+      <p>Study materials sourced from <a href="https://mujstella.in" target="_blank" rel="noopener noreferrer">mujstella.in</a>.</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const THEME_KEY = 'muj-archive-theme';
+      const BUCKET_ORDER = [
+        'Handouts',
+        'Modules & PPTs',
+        'Notes',
+        'Lab',
+        'Assignments & Question Banks',
+        'Reference Books',
+        'PYQs',
+        'Other Materials',
+        'Old / Archive',
+      ];
+      const naturalCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+      const statusEl = document.getElementById('status');
+      const themeToggle = document.getElementById('theme-toggle');
+      const yearSelect = document.getElementById('year-select');
+      const groupWrap = document.getElementById('group-wrap');
+      const groupLabel = document.getElementById('group-label');
+      const groupSelect = document.getElementById('group-select');
+      const semesterWrap = document.getElementById('semester-wrap');
+      const semesterSelect = document.getElementById('semester-select');
+      const subjectSelect = document.getElementById('subject-select');
+      const subjectHeading = document.getElementById('subject-heading');
+      const resourcesContainer = document.getElementById('resources-container');
+
+      const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      const dedupedCache = new WeakMap();
+      let yearGroups = [];
+      let restoringState = false;
+
+      // --- Theme ---
+      function getActiveTheme() {
+        const explicit = document.documentElement.getAttribute('data-theme');
+        if (explicit === 'light' || explicit === 'dark') return explicit;
+        return systemDark && systemDark.matches ? 'dark' : 'light';
+      }
+
+      function updateThemeA11y() {
+        const next = getActiveTheme() === 'dark' ? 'light' : 'dark';
+        const label = `Switch to ${next} theme`;
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.setAttribute('title', label);
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const next = getActiveTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (_) {}
+        updateThemeA11y();
+      });
+
+      if (systemDark) {
+        if (typeof systemDark.addEventListener === 'function') {
+          systemDark.addEventListener('change', updateThemeA11y);
+        } else if (typeof systemDark.addListener === 'function') {
+          systemDark.addListener(updateThemeA11y);
+        }
+      }
+      updateThemeA11y();
+
+      // --- Safe DOM & URL helpers ---
+      function safeUrl(raw) {
+        if (typeof raw !== 'string') return null;
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        if (trimmed.startsWith('#')) return trimmed;
+        try {
+          const parsed = new URL(trimmed, window.location.href);
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function makeLink(text, rawHref, newTab = true, className = '') {
+        const href = safeUrl(rawHref);
+        if (!href) {
+          const span = document.createElement('span');
+          span.textContent = text;
+          if (className) span.className = className;
+          return span;
+        }
+        const a = document.createElement('a');
+        a.textContent = text;
+        a.href = href;
+        if (className) a.className = className;
+        if (newTab) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        return a;
+      }
+
+      function formatBytes(bytes) {
+        if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes < 0) return '';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      function shortMime(mime) {
+        if (typeof mime !== 'string' || !mime) return '';
+        if (mime === 'application/pdf') return 'PDF';
+        if (mime.includes('presentationml') || mime === 'application/vnd.ms-powerpoint') return 'PPT';
+        if (mime.includes('wordprocessingml') || mime === 'application/msword') return 'DOC';
+        if (mime.startsWith('image/')) return mime.slice(6).toUpperCase();
+        if (mime.startsWith('video/')) return mime.slice(6).toUpperCase();
+        if (mime.includes('zip')) return 'ZIP';
+        return mime.split('/').pop() || '';
+      }
+
+      function getDriveViewUrl(res) {
+        if (typeof res.drive_file_id === 'string' && res.drive_file_id) {
+          return `https://drive.google.com/file/d/${encodeURIComponent(res.drive_file_id)}/view`;
+        }
+        if (typeof res.drive_preview_url === 'string' && res.drive_preview_url) {
+          return safeUrl(res.drive_preview_url.replace(/\/preview(?=[?#]|$)/, '/view'));
+        }
+        return null;
+      }
+
+      function getDriveDownloadUrl(res) {
+        if (typeof res.drive_download_url === 'string' && res.drive_download_url) {
+          return safeUrl(res.drive_download_url);
+        }
+        if (typeof res.drive_file_id === 'string' && res.drive_file_id) {
+          return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(res.drive_file_id)}`;
+        }
+        return null;
+      }
+
+      // --- Organization & deduplication ---
+      function cleanFolderLabel(name) {
+        const raw = (name || '').trim();
+        return raw.replace(/^\d+\.\s*/, '') || raw || 'General';
+      }
+
+      function slugify(text) {
+        return 'sec-' + text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      }
+
+      function splitCategoryPath(cat) {
+        return String(cat || 'General')
+          .split(' / ')
+          .map((p) => p.trim())
+          .filter(Boolean);
+      }
+
+      function classifyResource(res) {
+        const parts = splitCategoryPath(res.category);
+        const top = (parts[0] || 'General').toLowerCase();
+        const full = parts.join(' / ').toLowerCase();
+        const title = String(res.title || '').toLowerCase();
+        const rtype = res.type || 'Material';
+
+        if (rtype !== 'PYQ' && /\bold\b|old is gold|2023-?25|2023-?2025|previous curriculum/.test(top)) {
+          return 'Old / Archive';
+        }
+        if (rtype === 'PYQ' || /\b(pyqs?|ete|mte|re-?sess(?:ional)?|question paper|q papers?)\b/.test(top)) {
+          return 'PYQs';
+        }
+        if (/\blab\b|manual|solved values/.test(top)) {
+          return 'Lab';
+        }
+        if (/(reference|\bref\.?\b|\bbooks?\b|textbook|solution)/.test(top) && !/(assign|quiz|ppt|module)/.test(top)) {
+          return 'Reference Books';
+        }
+        if (/(handout|syllabus|curriculum|scheme)/.test(top) && !/(ppt|module|slide|notes)/.test(top)) {
+          return 'Handouts';
+        }
+        if (/(assign|tutorial|\btut\b|qbank|question bank|quiz|practice|worksheet)/.test(top)) {
+          return 'Assignments & Question Banks';
+        }
+        if (/\bnotes\b/.test(top) && !/(ppt|slide)/.test(top)) {
+          return 'Notes';
+        }
+        if (/(module|ppt|slide|lecture|theory)/.test(top)) {
+          return 'Modules & PPTs';
+        }
+
+        if (parts.length > 1) {
+          if (/\blab\b/.test(full)) return 'Lab';
+          if (/(module|ppt|slide|lecture)/.test(full)) return 'Modules & PPTs';
+          if (/\bnotes\b/.test(full)) return 'Notes';
+          if (/(assign|question bank|quiz|tutorial)/.test(full)) return 'Assignments & Question Banks';
+        }
+
+        if (top === 'general') {
+          if (/\b(pyqs?|ete|mte|re-?sess(?:ional)?)\b/.test(title)) return 'PYQs';
+          if (/(handout|syllabus|scheme)/.test(title)) return 'Handouts';
+          if (/(\blab\b|manual)/.test(title)) return 'Lab';
+          if (/(assign|tutorial|quiz|question.?bank)/.test(title)) return 'Assignments & Question Banks';
+          if (/(reference|textbook)/.test(title)) return 'Reference Books';
+          if (/\bnotes\b/.test(title)) return 'Notes';
+          if (/(module|ppt|slide|lecture)/.test(title)) return 'Modules & PPTs';
+        }
+
+        return 'Other Materials';
+      }
+
+      function getDedupedResources(subj) {
+        if (dedupedCache.has(subj)) return dedupedCache.get(subj);
+        const list = Array.isArray(subj.resources) ? subj.resources : [];
+        const bestByKey = new Map();
+        const score = (res) => {
+          let s = 0;
+          if (res.type === 'PYQ') s += 4;
+          if (String(res.category || 'General').toLowerCase() !== 'general') s += 2;
+          if (getDriveViewUrl(res)) s += 1;
+          return s;
+        };
+        for (const res of list) {
+          const key = `${String(res.title || '').trim().toLowerCase()}::${res.size_bytes ?? ''}`;
+          const prev = bestByKey.get(key);
+          if (!prev || score(res) > score(prev)) {
+            bestByKey.set(key, res);
+          }
+        }
+        const deduped = Array.from(bestByKey.values());
+        dedupedCache.set(subj, deduped);
+        return deduped;
+      }
+
+      // --- Selection state & URL sync ---
+      function getSelectedYear() {
+        return yearGroups[Number(yearSelect.value)] || null;
+      }
+
+      function getSelectedGroup() {
+        const yr = getSelectedYear();
+        return yr ? yr.items[Number(groupSelect.value)] || null : null;
+      }
+
+      function getSelectedSemester() {
+        const grp = getSelectedGroup();
+        if (!grp || !Array.isArray(grp.semesters) || grp.semesters.length === 0) return null;
+        if (semesterWrap.hidden) return grp.semesters[0] || null;
+        return grp.semesters[Number(semesterSelect.value)] || null;
+      }
+
+      function getSelectedSubject() {
+        const sem = getSelectedSemester();
+        if (!sem || !Array.isArray(sem.subjects)) return null;
+        return sem.subjects[Number(subjectSelect.value)] || null;
+      }
+
+      function syncUrl() {
+        if (restoringState) return;
+        const yr = getSelectedYear();
+        const grp = getSelectedGroup();
+        const sem = getSelectedSemester();
+        const subj = getSelectedSubject();
+        const params = new URLSearchParams();
+        if (yr) params.set('year', yr.year);
+        if (grp && !groupWrap.hidden) params.set('group', grp.id);
+        if (sem && !semesterWrap.hidden) params.set('sem', sem.tag);
+        if (subj && subj.code) params.set('subj', subj.code);
+        const query = params.toString();
+        const target = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+        try {
+          window.history.replaceState(null, '', target);
+        } catch (_) {}
+      }
+
+      function populateSelect(selectEl, options) {
+        selectEl.replaceChildren();
+        for (const { value, label } of options) {
+          const opt = document.createElement('option');
+          opt.value = String(value);
+          opt.textContent = label;
+          selectEl.appendChild(opt);
+        }
+        selectEl.disabled = options.length === 0;
+      }
+
+      function populateYears(initial) {
+        populateSelect(
+          yearSelect,
+          yearGroups.map((yg, idx) => ({
+            value: idx,
+            label: yg.year,
+          }))
+        );
+        if (initial && initial.year) {
+          const idx = yearGroups.findIndex((y) => y.year === initial.year);
+          if (idx >= 0) yearSelect.value = String(idx);
+        }
+        populateGroups(initial);
+      }
+
+      function populateGroups(initial) {
+        const yg = getSelectedYear();
+        if (!yg) {
+          groupWrap.hidden = true;
+          groupSelect.replaceChildren();
+          groupSelect.disabled = true;
+          populateSemesters(initial);
+          return;
+        }
+
+        groupWrap.hidden = false;
+        groupLabel.textContent = yg.year === '1st Year' ? 'Cycle' : 'Branch';
+        populateSelect(
+          groupSelect,
+          yg.items.map((cy, idx) => ({
+            value: idx,
+            label: yg.year === '1st Year' ? (cy.short_name || cy.name) : cy.name.replace(/^.*?—\s*/, ''),
+          }))
+        );
+        if (initial && initial.group) {
+          const idx = yg.items.findIndex((c) => c.id === initial.group);
+          if (idx >= 0) groupSelect.value = String(idx);
+        }
+        populateSemesters(initial);
+      }
+
+      function populateSemesters(initial) {
+        const grp = getSelectedGroup();
+        const sems = grp && Array.isArray(grp.semesters) ? grp.semesters : [];
+        const hasRealSemesters =
+          sems.length > 0 &&
+          !(sems.length === 1 && (sems[0].tag === 'All Subjects' || sems[0].tag === 'General'));
+
+        if (!hasRealSemesters) {
+          semesterWrap.hidden = true;
+          semesterSelect.replaceChildren();
+          semesterSelect.disabled = true;
+          populateSubjects(initial);
+          return;
+        }
+
+        semesterWrap.hidden = false;
+        populateSelect(
+          semesterSelect,
+          sems.map((sem, idx) => ({
+            value: idx,
+            label: sem.tag,
+          }))
+        );
+        if (initial && initial.sem) {
+          const idx = sems.findIndex((s) => s.tag === initial.sem);
+          if (idx >= 0) semesterSelect.value = String(idx);
+        }
+        populateSubjects(initial);
+      }
+
+      function populateSubjects(initial) {
+        const sem = getSelectedSemester();
+        const subjects = sem && Array.isArray(sem.subjects) ? sem.subjects : [];
+        populateSelect(
+          subjectSelect,
+          subjects.map((subj, idx) => ({
+            value: idx,
+            label: `${subj.code ? `${subj.code} — ` : ''}${subj.name}`,
+          }))
+        );
+        if (initial && initial.subj) {
+          const idx = subjects.findIndex((s) => s.code === initial.subj);
+          if (idx >= 0) subjectSelect.value = String(idx);
+        }
+        renderResources();
+      }
+
+      // --- Rendering ---
+      function buildResourceList(items) {
+        const ul = document.createElement('ul');
+        ul.className = 'resource-list';
+        const sorted = [...items].sort((a, b) => naturalCollator.compare(a.title || '', b.title || ''));
+
+        for (const res of sorted) {
+          const li = document.createElement('li');
+          const driveView = getDriveViewUrl(res);
+          const driveDl = getDriveDownloadUrl(res);
+
+          li.appendChild(makeLink(res.title || 'Untitled', driveView || res.section_url || '#'));
+
+          const metaBits = [shortMime(res.mime_type), formatBytes(res.size_bytes)];
+          if (!driveView) metaBits.push('MUJStella only');
+          const metaText = metaBits.filter(Boolean).join(', ');
+          if (metaText) {
+            const span = document.createElement('span');
+            span.className = 'resource-meta';
+            span.textContent = ` (${metaText})`;
+            li.appendChild(span);
+          }
+
+          if (driveDl) {
+            li.appendChild(document.createTextNode(' · '));
+            li.appendChild(makeLink('download', driveDl, true, 'resource-meta'));
+          }
+
+          ul.appendChild(li);
+        }
+        return ul;
+      }
+
+      function buildFolderTree(items) {
+        const root = { files: [], children: new Map() };
+        for (const res of items) {
+          const parts = splitCategoryPath(res.category);
+          const meaningful = parts.length === 1 && parts[0].toLowerCase() === 'general' ? [] : parts;
+          let node = root;
+          for (const part of meaningful) {
+            if (!node.children.has(part)) {
+              node.children.set(part, { name: part, files: [], children: new Map() });
+            }
+            node = node.children.get(part);
+          }
+          node.files.push(res);
+        }
+        return root;
+      }
+
+      function unwrapRedundantRoot(tree, bucketName) {
+        if (bucketName === 'Old / Archive' && tree.files.length === 0 && tree.children.size === 1) {
+          const only = Array.from(tree.children.values())[0];
+          if (/^old\.*$/i.test(cleanFolderLabel(only.name))) {
+            return only;
+          }
+        }
+        return tree;
+      }
+
+      function renderFolderNode(node, container, depth = 0, isBucketRoot = false) {
+        if (isBucketRoot && node.files.length === 0 && node.children.size === 1) {
+          const onlyChild = Array.from(node.children.values())[0];
+          if (onlyChild.children.size === 0) {
+            const note = document.createElement('p');
+            note.className = 'folder-note';
+            note.textContent = cleanFolderLabel(onlyChild.name);
+            container.appendChild(note);
+            container.appendChild(buildResourceList(onlyChild.files));
+            return;
+          }
+        }
+
+        if (node.files.length > 0) {
+          if (node.children.size > 0) {
+            const wrap = document.createElement('div');
+            wrap.className = 'subfolder';
+            const h = document.createElement(depth === 0 ? 'h4' : 'h5');
+            h.textContent = 'General';
+            wrap.appendChild(h);
+            wrap.appendChild(buildResourceList(node.files));
+            container.appendChild(wrap);
+          } else {
+            container.appendChild(buildResourceList(node.files));
+          }
+        }
+
+        const sortedChildren = Array.from(node.children.values()).sort((a, b) =>
+          naturalCollator.compare(cleanFolderLabel(a.name), cleanFolderLabel(b.name))
+        );
+
+        for (const child of sortedChildren) {
+          const wrap = document.createElement('div');
+          wrap.className = 'subfolder';
+          const h = document.createElement(depth === 0 ? 'h4' : 'h5');
+          h.textContent = cleanFolderLabel(child.name);
+          wrap.appendChild(h);
+          renderFolderNode(child, wrap, depth + 1, false);
+          container.appendChild(wrap);
+        }
+      }
+
+      function renderResources() {
+        syncUrl();
+        const subj = getSelectedSubject();
+        resourcesContainer.replaceChildren();
+
+        if (!subj) {
+          subjectHeading.textContent = 'Resources';
+          return;
+        }
+
+        const deduped = getDedupedResources(subj);
+        subjectHeading.textContent = subj.code ? `${subj.code} — ${subj.name}` : subj.name;
+
+        if (!deduped.length) {
+          const p = document.createElement('p');
+          p.textContent = 'No resources indexed for this subject.';
+          resourcesContainer.appendChild(p);
+          return;
+        }
+
+        const buckets = new Map();
+        for (const res of deduped) {
+          const bucket = classifyResource(res);
+          if (!buckets.has(bucket)) buckets.set(bucket, []);
+          buckets.get(bucket).push(res);
+        }
+
+        const orderedBuckets = BUCKET_ORDER.filter((b) => buckets.has(b));
+        const tocId = 'subject-toc';
+
+        if (orderedBuckets.length > 1) {
+          const nav = document.createElement('nav');
+          nav.id = tocId;
+          nav.className = 'toc';
+          nav.setAttribute('aria-label', 'Table of contents');
+
+          const label = document.createElement('strong');
+          label.textContent = 'Contents:';
+          nav.appendChild(label);
+
+          for (const bucket of orderedBuckets) {
+            const id = slugify(bucket);
+            const a = document.createElement('a');
+            a.href = `#${id}`;
+            a.textContent = bucket;
+            a.addEventListener('click', (e) => {
+              const target = document.getElementById(id);
+              if (!target) return;
+              e.preventDefault();
+              if (target.tagName === 'DETAILS') target.open = true;
+              const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+            });
+            nav.appendChild(a);
+          }
+          resourcesContainer.appendChild(nav);
+        }
+
+        for (const bucket of orderedBuckets) {
+          const items = buckets.get(bucket);
+          const id = slugify(bucket);
+          const tree = unwrapRedundantRoot(buildFolderTree(items), bucket);
+
+          if (bucket === 'Old / Archive') {
+            const details = document.createElement('details');
+            details.id = id;
+            details.className = 'category-block archive-details';
+            const summary = document.createElement('summary');
+            summary.textContent = bucket;
+            details.appendChild(summary);
+            renderFolderNode(tree, details, 0, true);
+            resourcesContainer.appendChild(details);
+            continue;
+          }
+
+          const section = document.createElement('section');
+          section.id = id;
+          section.className = 'category-block';
+
+          const header = document.createElement('div');
+          header.className = 'category-header';
+          const h3 = document.createElement('h3');
+          h3.textContent = bucket;
+          header.appendChild(h3);
+
+          if (orderedBuckets.length > 1) {
+            const back = document.createElement('a');
+            back.href = `#${tocId}`;
+            back.className = 'top-link';
+            back.textContent = '↑ Contents';
+            header.appendChild(back);
+          }
+
+          section.appendChild(header);
+          renderFolderNode(tree, section, 0, true);
+          resourcesContainer.appendChild(section);
+        }
+      }
+
+      yearSelect.addEventListener('change', () => populateGroups(null));
+      groupSelect.addEventListener('change', () => populateSemesters(null));
+      semesterSelect.addEventListener('change', () => populateSubjects(null));
+      subjectSelect.addEventListener('change', renderResources);
+
+      async function init() {
+        try {
+          const resp = await fetch('./mujstella-archive.json');
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          if (!data || !Array.isArray(data.cycles)) {
+            throw new Error('Invalid archive format');
+          }
+
+          const byYear = new Map();
+          for (const cy of data.cycles) {
+            if (!cy || cy.id === 'other' || cy.year === 'Other') continue;
+            const y = cy.year;
+            if (!y) continue;
+            if (!byYear.has(y)) byYear.set(y, []);
+            byYear.get(y).push(cy);
+          }
+          yearGroups = Array.from(byYear.entries()).map(([year, items]) => ({ year, items }));
+
+          const params = new URLSearchParams(window.location.search);
+          const initial = {
+            year: params.get('year'),
+            group: params.get('group'),
+            sem: params.get('sem'),
+            subj: params.get('subj'),
+          };
+          restoringState = true;
+          populateYears(initial);
+          restoringState = false;
+          syncUrl();
+        } catch (err) {
+          statusEl.textContent = `Failed to load archive: ${err.message}.`;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

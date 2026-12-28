@@ -1,0 +1,18 @@
+# Local downloads, staging, and generated maps (never commit)
+.cache/
+drive_tree/
+gdrive_map.json
+update_report.md
+failed_files.json
+UNAVAILABLE_FILES.md
+
+# Local-only scripts (not needed for static hosting)
+server.py
+download_all.py
+build_drive_tree.py
+upload_to_gdrive.sh
+run_pipeline.sh
+
+# Python artifacts
+__pycache__/
+*.pyc

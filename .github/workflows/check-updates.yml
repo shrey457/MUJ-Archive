@@ -1,0 +1,43 @@
+name: Check MUJStella for updates
+
+on:
+  schedule:
+    # Every Monday at 04:00 UTC (09:30 IST)
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Diff live MUJStella metadata against mujstella-archive.json
+        id: diff
+        run: |
+          python3 check_updates.py --report update_report.md --github-output "$GITHUB_OUTPUT"
+
+      - name: Open issue when new or renamed files are found
+        if: steps.diff.outputs.has_updates == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ADDED: ${{ steps.diff.outputs.added_count }}
+          RENAMED: ${{ steps.diff.outputs.renamed_count }}
+        run: |
+          TITLE="MUJStella updates: ${ADDED} new, ${RENAMED} renamed"
+          EXISTING="$(gh issue list --state open --search "\"${TITLE}\" in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING" ]; then
+            echo "Issue #$EXISTING already open with same summary; skipping duplicate."
+            exit 0
+          fi
+          gh issue create --title "$TITLE" --body-file update_report.md
