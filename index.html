@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>MUJ Archive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='700' fill='%23f2f2f2'%3EM%3C/text%3E%3C/svg%3E">
   <script>
     (function () {
       try {
@@ -15,7 +18,7 @@
       } catch (_) {}
     })();
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.classless.min.css" integrity="sha384-NZhm4G1I7BpEGdjDKnzEfy3d78xvy7ECKUwwnKTYi036z42IyF056PbHfpQLIYgL" crossorigin="anonymous">
   <style>
     :root,
     :root[data-theme="light"] {
@@ -244,6 +247,18 @@
       margin: 0 0 1.25rem;
     }
 
+    .track-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--pico-border-radius);
+      padding: 0.1rem 0.45rem;
+      margin-left: 0.55rem;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
     footer {
       margin-top: 3rem;
       padding-top: 1.25rem;
@@ -276,6 +291,34 @@
 
     .toc strong {
       margin-right: 0.25rem;
+    }
+
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      text-decoration: none;
+    }
+
+    .toc a span.toc-label {
+      text-decoration: underline;
+      text-decoration-color: var(--pico-primary-underline);
+      text-underline-offset: 0.18em;
+    }
+
+    .toc a:hover span.toc-label {
+      text-decoration-color: var(--pico-primary-hover);
+    }
+
+    .sec-num {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
+
+    .category-header h3 .sec-num,
+    .archive-details summary .sec-num {
+      margin-right: 0.4rem;
     }
 
     .category-block {
@@ -384,6 +427,7 @@
       .toc {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
         gap: 0.6rem 1rem;
         padding: 0.9rem 1rem;
         margin-bottom: 2rem;
@@ -833,16 +877,39 @@
         populateSubjects(initial);
       }
 
+      const FIRST_YEAR_CSE = new Set([
+        'Fundamentals of Data Structures',
+        'Fundamentals of Data Structure Lab',
+        'Data Visualization',
+        'Manufacturing Processes',
+        'Digital Systems',
+      ]);
+
+      function getFirstYearTag(cycleId, subjectName) {
+        if (FIRST_YEAR_CSE.has(subjectName) || (cycleId === '1st-physics' && subjectName === 'Problem-Solving Using Computers')) {
+          return 'CSE Exclusive';
+        }
+        if (subjectName === 'Applied Mathematics 1') return 'Biotechnology';
+        return '';
+      }
+
+      function formatSubjectLabel(subj) {
+        if (!subj.code || subj.code === subj.name) return subj.name;
+        return `${subj.code} — ${subj.name}`;
+      }
+
       function populateSubjects(initial) {
         const sem = getSelectedSemester();
         const subjects = sem && Array.isArray(sem.subjects) ? sem.subjects : [];
+
         populateSelect(
           subjectSelect,
           subjects.map((subj, idx) => ({
             value: idx,
-            label: `${subj.code ? `${subj.code} — ` : ''}${subj.name}`,
+            label: formatSubjectLabel(subj),
           }))
         );
+
         if (initial && initial.subj) {
           const idx = subjects.findIndex((s) => s.code === initial.subj);
           if (idx >= 0) subjectSelect.value = String(idx);
@@ -963,7 +1030,17 @@
         }
 
         const deduped = getDedupedResources(subj);
-        subjectHeading.textContent = subj.code ? `${subj.code} — ${subj.name}` : subj.name;
+        const grp = getSelectedGroup();
+        subjectHeading.replaceChildren(document.createTextNode(formatSubjectLabel(subj)));
+        if (grp && (grp.id === '1st-physics' || grp.id === '1st-chemistry')) {
+          const label = getFirstYearTag(grp.id, subj.name);
+          if (label) {
+            const tag = document.createElement('span');
+            tag.className = 'track-tag';
+            tag.textContent = label;
+            subjectHeading.appendChild(tag);
+          }
+        }
 
         if (!deduped.length) {
           const p = document.createElement('p');
@@ -992,11 +1069,17 @@
           label.textContent = 'Contents:';
           nav.appendChild(label);
 
-          for (const bucket of orderedBuckets) {
+          orderedBuckets.forEach((bucket, idx) => {
             const id = slugify(bucket);
             const a = document.createElement('a');
             a.href = `#${id}`;
-            a.textContent = bucket;
+            const num = document.createElement('span');
+            num.className = 'sec-num';
+            num.textContent = `${idx + 1}.`;
+            const text = document.createElement('span');
+            text.className = 'toc-label';
+            text.textContent = bucket;
+            a.append(num, text);
             a.addEventListener('click', (e) => {
               const target = document.getElementById(id);
               if (!target) return;
@@ -1006,25 +1089,34 @@
               target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
             });
             nav.appendChild(a);
-          }
+          });
           resourcesContainer.appendChild(nav);
         }
 
-        for (const bucket of orderedBuckets) {
+        const showNumbers = orderedBuckets.length > 1;
+        orderedBuckets.forEach((bucket, idx) => {
           const items = buckets.get(bucket);
           const id = slugify(bucket);
           const tree = unwrapRedundantRoot(buildFolderTree(items), bucket);
+
+          const makeNum = () => {
+            const n = document.createElement('span');
+            n.className = 'sec-num';
+            n.textContent = `${idx + 1}.`;
+            return n;
+          };
 
           if (bucket === 'Old / Archive') {
             const details = document.createElement('details');
             details.id = id;
             details.className = 'category-block archive-details';
             const summary = document.createElement('summary');
-            summary.textContent = bucket;
+            if (showNumbers) summary.appendChild(makeNum());
+            summary.appendChild(document.createTextNode(bucket));
             details.appendChild(summary);
             renderFolderNode(tree, details, 0, true);
             resourcesContainer.appendChild(details);
-            continue;
+            return;
           }
 
           const section = document.createElement('section');
@@ -1034,10 +1126,11 @@
           const header = document.createElement('div');
           header.className = 'category-header';
           const h3 = document.createElement('h3');
-          h3.textContent = bucket;
+          if (showNumbers) h3.appendChild(makeNum());
+          h3.appendChild(document.createTextNode(bucket));
           header.appendChild(h3);
 
-          if (orderedBuckets.length > 1) {
+          if (showNumbers) {
             const back = document.createElement('a');
             back.href = `#${tocId}`;
             back.className = 'top-link';
@@ -1048,7 +1141,7 @@
           section.appendChild(header);
           renderFolderNode(tree, section, 0, true);
           resourcesContainer.appendChild(section);
-        }
+        });
       }
 
       yearSelect.addEventListener('change', () => populateGroups(null));
@@ -1065,9 +1158,20 @@
             throw new Error('Invalid archive format');
           }
 
+          // MUJStella's backend has a 1st Year -> Common folder containing legacy EES (subj_chem_ees);
+          // merge it into Chemistry Cycle so 1st Year matches the site's Physics / Chemistry Cycles.
+          const commonCycle = data.cycles.find((cy) => cy && cy.id === '1st-common');
+          const chemCycle = data.cycles.find((cy) => cy && cy.id === '1st-chemistry');
+          if (commonCycle && chemCycle && commonCycle.semesters?.[0]?.subjects?.length && chemCycle.semesters?.[0]?.subjects) {
+            const existingCodes = new Set(chemCycle.semesters[0].subjects.map((s) => s.code));
+            for (const s of commonCycle.semesters[0].subjects) {
+              if (!existingCodes.has(s.code)) chemCycle.semesters[0].subjects.push(s);
+            }
+          }
+
           const byYear = new Map();
           for (const cy of data.cycles) {
-            if (!cy || cy.id === 'other' || cy.year === 'Other') continue;
+            if (!cy || cy.id === 'other' || cy.year === 'Other' || cy.id === '1st-common') continue;
             const y = cy.year;
             if (!y) continue;
             if (!byYear.has(y)) byYear.set(y, []);
